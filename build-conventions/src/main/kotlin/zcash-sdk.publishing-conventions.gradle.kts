@@ -63,8 +63,9 @@ extensions.getByType<MavenPublishBaseExtension>().apply {
 plugins.apply("org.gradle.signing")
 plugins.withId("org.gradle.signing") {
     project.the<SigningExtension>().apply {
-        // Maven Central allows signing for both snapshot and release SDK versions
-        isRequired = true
+        // Maven Central allows signing for both snapshot and release SDK versions.
+        // HS: a build with no key (a local or fork publish) is published unsigned.
+        isRequired = project.property("ZCASH_ASCII_GPG_KEY").toString().isNotEmpty()
 
         val signingKey = run {
             val base64EncodedKey = project.property("ZCASH_ASCII_GPG_KEY").toString()
