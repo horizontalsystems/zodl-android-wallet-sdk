@@ -1,0 +1,172 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.zodl.android",
+    "module": "zcash-android-backend",
+    "version": "8.3.0-hs.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.13"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "com.zodl.android",
+          "module": "lightwallet-client",
+          "version": {
+            "requires": "8.3.0-hs.1"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-client-core",
+          "version": {
+            "requires": "3.4.1"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "zcash-android-backend-8.3.0-hs.1.aar",
+          "url": "zcash-android-backend-8.3.0-hs.1.aar",
+          "size": 96170099,
+          "sha512": "fbf9043c8088191e206c95a1651778a835785bfd89379e68fc35f89b557a67ddcfa3942a27703b9580863f36fa6ffde2de11d6f7e65358f279833f65242df6d0",
+          "sha256": "da579132913531b0df88011f952fbac3990ca9f08378540f494474acb10c1832",
+          "sha1": "e74b20841871daec0e629b0ebb3858f0c07ba6de",
+          "md5": "e8ece93ae3d38b558c8920ae36e5b9c1"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.9.1"
+          }
+        },
+        {
+          "group": "com.google.protobuf",
+          "module": "protobuf-kotlin-lite",
+          "version": {
+            "requires": "4.34.0"
+          }
+        },
+        {
+          "group": "io.grpc",
+          "module": "grpc-protobuf-lite",
+          "version": {
+            "requires": "1.78.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.10.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-android",
+          "version": {
+            "requires": "1.10.2"
+          }
+        },
+        {
+          "group": "com.zodl.android",
+          "module": "lightwallet-client",
+          "version": {
+            "requires": "8.3.0-hs.1"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-client-core",
+          "version": {
+            "requires": "3.4.1"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "zcash-android-backend-8.3.0-hs.1.aar",
+          "url": "zcash-android-backend-8.3.0-hs.1.aar",
+          "size": 96170099,
+          "sha512": "fbf9043c8088191e206c95a1651778a835785bfd89379e68fc35f89b557a67ddcfa3942a27703b9580863f36fa6ffde2de11d6f7e65358f279833f65242df6d0",
+          "sha256": "da579132913531b0df88011f952fbac3990ca9f08378540f494474acb10c1832",
+          "sha1": "e74b20841871daec0e629b0ebb3858f0c07ba6de",
+          "md5": "e8ece93ae3d38b558c8920ae36e5b9c1"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "zcash-android-backend-8.3.0-hs.1-sources.jar",
+          "url": "zcash-android-backend-8.3.0-hs.1-sources.jar",
+          "size": 146450,
+          "sha512": "1b60fc41c279366032a45ef994635c8a37bcc3a2d23099558b57d99dc9c2b9da907a8e681ce3b3b5fa2934183bc8bf235756966c2be269c4758c84da6bf1ffc8",
+          "sha256": "66e1067f38d89baaf9bd2754a05ad71f1e6abc0757b787a2a28407d68abada58",
+          "sha1": "fa5e753c0136441362aa73f1945f50e9272db315",
+          "md5": "2a3e82c8b8b68781ee9b421bb207d1cb"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseJavaDocPublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "zcash-android-backend-8.3.0-hs.1-javadoc.jar",
+          "url": "zcash-android-backend-8.3.0-hs.1-javadoc.jar",
+          "size": 1414431,
+          "sha512": "08adfe0734a3d004fd42c9f2b9f36be606ef3929d757ad78290ea3c4f9c8d61a779fdcf2ef33004701a40c605d09c40e93ff3f5e436762f4c6f42b12b865cf79",
+          "sha256": "bb27adc30e056388994f03d4f770d0206c14246b4be46b413176e545d25fa0bc",
+          "sha1": "ac01973c76e807c5fc46a781b390933d687fcdf5",
+          "md5": "59ec1c97d5834a6e686b4a1f92f62c54"
+        }
+      ]
+    }
+  ]
+}

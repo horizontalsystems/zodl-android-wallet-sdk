@@ -1,0 +1,177 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.zodl.android",
+    "module": "lightwallet-client",
+    "version": "8.3.0-hs.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.13"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "lightwallet-client-8.3.0-hs.1.aar",
+          "url": "lightwallet-client-8.3.0-hs.1.aar",
+          "size": 949341,
+          "sha512": "0e8e5e73a8064a85bf49a0edb5e3768994a65da3a2099c0fb719b2e3b59538236f85a32bd810bcc0dfa21ba813af320a769ee69444b35fc4761855a1ba90228d",
+          "sha256": "a9cd7783c2fc5edb9cc6cff8d3f91507b73da9572286bdaccf6a6cf31a44ad1d",
+          "sha1": "8e9a17826e6dbc6d63afecae75c465392cd529b3",
+          "md5": "f65206a5ceb90a1823fda6f664903576"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.9.1"
+          }
+        },
+        {
+          "group": "io.grpc",
+          "module": "grpc-android",
+          "version": {
+            "requires": "1.78.0"
+          }
+        },
+        {
+          "group": "com.google.protobuf",
+          "module": "protobuf-kotlin-lite",
+          "version": {
+            "requires": "4.34.0"
+          }
+        },
+        {
+          "group": "io.grpc",
+          "module": "grpc-kotlin-stub",
+          "version": {
+            "requires": "1.5.0"
+          }
+        },
+        {
+          "group": "io.grpc",
+          "module": "grpc-okhttp",
+          "version": {
+            "requires": "1.78.0"
+          }
+        },
+        {
+          "group": "io.grpc",
+          "module": "grpc-protobuf-lite",
+          "version": {
+            "requires": "1.78.0"
+          }
+        },
+        {
+          "group": "io.grpc",
+          "module": "grpc-stub",
+          "version": {
+            "requires": "1.78.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.10.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-android",
+          "version": {
+            "requires": "1.10.2"
+          }
+        },
+        {
+          "group": "com.squareup.okhttp3",
+          "module": "okhttp",
+          "version": {
+            "requires": "5.1.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "lightwallet-client-8.3.0-hs.1.aar",
+          "url": "lightwallet-client-8.3.0-hs.1.aar",
+          "size": 949341,
+          "sha512": "0e8e5e73a8064a85bf49a0edb5e3768994a65da3a2099c0fb719b2e3b59538236f85a32bd810bcc0dfa21ba813af320a769ee69444b35fc4761855a1ba90228d",
+          "sha256": "a9cd7783c2fc5edb9cc6cff8d3f91507b73da9572286bdaccf6a6cf31a44ad1d",
+          "sha1": "8e9a17826e6dbc6d63afecae75c465392cd529b3",
+          "md5": "f65206a5ceb90a1823fda6f664903576"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "lightwallet-client-8.3.0-hs.1-sources.jar",
+          "url": "lightwallet-client-8.3.0-hs.1-sources.jar",
+          "size": 221233,
+          "sha512": "0a6e72b31f2ae44da63cce247e030af20e57d8134b35c9b61e1a3d438554ab0d992dfbaadb6647f9b1f7a0b88453ab9e8b5dcb18d70c89958ad251a4c142ef48",
+          "sha256": "fcf9e073edf378937a6f01b867c5d14e9d4d0a1641a948c12ec19494fbaa9581",
+          "sha1": "e2bfeec17ed550cb2284686d3cbe57cf2eacfa3d",
+          "md5": "661f1750caa67939b6f839558074db05"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseJavaDocPublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "lightwallet-client-8.3.0-hs.1-javadoc.jar",
+          "url": "lightwallet-client-8.3.0-hs.1-javadoc.jar",
+          "size": 1843470,
+          "sha512": "7da4ec819e9c53dbeb9fa6ff9c90ee45b24bb8e6e7fe8ad9f9ac3e2114b86f641f1c53e9cd2737990ffa8e9de55f6b8e09e577b506160481e6c84b8e673be387",
+          "sha256": "55b046ec3a94406fea29495e9918878568d74c8557ebbc1c4fcd1d853c1b75c4",
+          "sha1": "d365151ff67c78229e9561c95f251c27e253d6ee",
+          "md5": "dc4dbf7703008939f0e70596920a5856"
+        }
+      ]
+    }
+  ]
+}
