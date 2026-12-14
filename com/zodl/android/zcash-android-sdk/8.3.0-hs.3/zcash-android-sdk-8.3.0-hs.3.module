@@ -1,0 +1,214 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.zodl.android",
+    "module": "zcash-android-sdk",
+    "version": "8.3.0-hs.3",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.13"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-datetime",
+          "version": {
+            "requires": "0.7.1"
+          }
+        },
+        {
+          "group": "com.zodl.android",
+          "module": "lightwallet-client",
+          "version": {
+            "requires": "8.3.0-hs.3"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "zcash-android-sdk-8.3.0-hs.3.aar",
+          "url": "zcash-android-sdk-8.3.0-hs.3.aar",
+          "size": 4518745,
+          "sha512": "5c9a82f5ba42d774c6d1f8dafa919239094a7ee0f4ace220ea20d54aea28afe85e80a0bf57fce0d8f3f1530e5319b516aa14714eb971f74e2ac0aa96476d0eaa",
+          "sha256": "0c9798cfc58224c21df957ece5d835576b2d3c68f83140f023d199b102de3808",
+          "sha1": "f440e0adffcd2215dce7401bb7cd9da55c01c92e",
+          "md5": "04caaedaba7019e4e5b4e00ce8041de6"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.zodl.android",
+          "module": "zcash-android-backend",
+          "version": {
+            "requires": "8.3.0-hs.3"
+          }
+        },
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.9.1"
+          }
+        },
+        {
+          "group": "androidx.core",
+          "module": "core-ktx",
+          "version": {
+            "requires": "1.15.0"
+          }
+        },
+        {
+          "group": "androidx.security",
+          "module": "security-crypto-ktx",
+          "version": {
+            "requires": "1.1.0-alpha06"
+          }
+        },
+        {
+          "group": "androidx.lifecycle",
+          "module": "lifecycle-runtime-ktx",
+          "version": {
+            "requires": "2.10.0"
+          }
+        },
+        {
+          "group": "androidx.lifecycle",
+          "module": "lifecycle-common-java8",
+          "version": {
+            "requires": "2.10.0"
+          }
+        },
+        {
+          "group": "androidx.sqlite",
+          "module": "sqlite-ktx",
+          "version": {
+            "requires": "2.6.2"
+          }
+        },
+        {
+          "group": "androidx.sqlite",
+          "module": "sqlite-framework",
+          "version": {
+            "requires": "2.6.2"
+          }
+        },
+        {
+          "group": "androidx.tracing",
+          "module": "tracing",
+          "version": {
+            "requires": "1.3.0-beta01"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.10.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-android",
+          "version": {
+            "requires": "1.10.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-datetime",
+          "version": {
+            "requires": "0.7.1"
+          }
+        },
+        {
+          "group": "com.zodl.android",
+          "module": "lightwallet-client",
+          "version": {
+            "requires": "8.3.0-hs.3"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "zcash-android-sdk-8.3.0-hs.3.aar",
+          "url": "zcash-android-sdk-8.3.0-hs.3.aar",
+          "size": 4518745,
+          "sha512": "5c9a82f5ba42d774c6d1f8dafa919239094a7ee0f4ace220ea20d54aea28afe85e80a0bf57fce0d8f3f1530e5319b516aa14714eb971f74e2ac0aa96476d0eaa",
+          "sha256": "0c9798cfc58224c21df957ece5d835576b2d3c68f83140f023d199b102de3808",
+          "sha1": "f440e0adffcd2215dce7401bb7cd9da55c01c92e",
+          "md5": "04caaedaba7019e4e5b4e00ce8041de6"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "zcash-android-sdk-8.3.0-hs.3-sources.jar",
+          "url": "zcash-android-sdk-8.3.0-hs.3-sources.jar",
+          "size": 482604,
+          "sha512": "c3a368b7d3548ca2eb93130eb678fdb56e96e98084f0678ef8a8a569870e8a77fb43467fd68d1f8da6a26b70bc79fb2bcc4be8ebb720b1a04979db4a67506d47",
+          "sha256": "247ac3b839ec38e5aaf8a3e61164489abeb7acc4115757add328bb01914d382c",
+          "sha1": "d36bc975fb9e6d839d0c982bdb64acffeca4cb4d",
+          "md5": "1597a51c98e8b1c5f4fa383409736268"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseJavaDocPublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "zcash-android-sdk-8.3.0-hs.3-javadoc.jar",
+          "url": "zcash-android-sdk-8.3.0-hs.3-javadoc.jar",
+          "size": 2312137,
+          "sha512": "d7c153d842b146f60f662a18c4945143ec93cc47e151dfcade186218a2be00d7e79cb81db8b969f92f03161ffdfc46a6840a435a88977a4afcfe708bc3114073",
+          "sha256": "8e8d103bcd68918858068f4ebe4c57cbf548399de918a5a4090787b6b956a375",
+          "sha1": "5953da9df782d5e0fb25c5cd9bec50aeb005975a",
+          "md5": "ead65f2e1e58c42948361f778d358f81"
+        }
+      ]
+    }
+  ]
+}
