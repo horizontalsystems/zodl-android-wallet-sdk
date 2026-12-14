@@ -1197,6 +1197,13 @@ class RustBackend private constructor(
         @JvmStatic
         external fun isSaplingOnlyUnifiedAddress(ua: String): Boolean
 
+        /**
+         * The Unified Address made of the Orchard receiver of [ua] alone; null when [ua] is not a
+         * Unified Address or has no Orchard receiver.
+         */
+        @JvmStatic
+        external fun orchardOnlyUnifiedAddress(ua: String): String?
+
         fun nu8BranchForHeight(networkId: Int, height: Long): Long =
             branchIdForHeight(height, networkId)
 

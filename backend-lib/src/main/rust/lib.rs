@@ -6959,6 +6959,42 @@ pub extern "C" fn Java_cash_z_ecc_android_sdk_internal_jni_RustBackend_isSapling
     unwrap_exc_or(&mut env, res, JNI_FALSE)
 }
 
+// HS NU8 (ZIP 219). The Unified Address made of the Orchard receiver of `ua` alone, so that an
+// address the wallet hands out steers nobody into a Sapling deposit. Null when `ua` is not a
+// Unified Address or has no Orchard receiver.
+#[unsafe(no_mangle)]
+pub extern "C" fn Java_cash_z_ecc_android_sdk_internal_jni_RustBackend_orchardOnlyUnifiedAddress<
+    'local,
+>(
+    mut env: JNIEnv<'local>,
+    _: JClass<'local>,
+    ua: JString<'local>,
+) -> jstring {
+    let res = catch_unwind(&mut env, |env| {
+        let encoded = parse_ua(env, ua)
+            .ok()
+            .and_then(|(network, ua)| orchard_only_unified_address(network, &ua));
+        Ok(match encoded {
+            Some(encoded) => env
+                .new_string(encoded)
+                .expect("Couldn't create Java string!")
+                .into_raw(),
+            None => ptr::null_mut(),
+        })
+    });
+    unwrap_exc_or(&mut env, res, ptr::null_mut())
+}
+
+fn orchard_only_unified_address(network: NetworkType, ua: &UnifiedAddress) -> Option<String> {
+    let orchard = *ua.orchard()?;
+    let only = UnifiedAddress::from_receivers(Some(orchard), None, None, None, None)?;
+    match network {
+        NetworkType::Main => Some(only.encode(&MainNetwork)),
+        NetworkType::Test => Some(only.encode(&TestNetwork)),
+        NetworkType::Regtest => None,
+    }
+}
+
 /// HS NU8 (ZIP 219): the rule of `isSaplingOnlyUnifiedAddress` over each mix of receivers. The
 /// printed addresses are the vectors of the Android instrumented test `ZcashNu8BridgeTest`.
 #[cfg(test)]
@@ -6996,6 +7032,16 @@ mod hs_sapling_only_tests {
                 "{name}"
             );
             println!("{name}: {}", ua.encode(&MainNetwork));
+
+            // `orchardOnlyUnifiedAddress`: the same Orchard receiver and nothing else
+            let only = orchard_only_unified_address(NetworkType::Main, &ua);
+            assert_eq!(only.is_some(), ua.has_orchard(), "{name}");
+            if let Some(only) = only {
+                let only = UnifiedAddress::decode(&MainNetwork, &only).expect("decodes");
+                assert_eq!(only.orchard(), ua.orchard(), "{name}");
+                assert!(!only.has_sapling() && !only.has_transparent(), "{name}");
+                println!("{name} as orchard only: {}", only.encode(&MainNetwork));
+            }
         }
     }
 
