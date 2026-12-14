@@ -21,6 +21,12 @@ data class LightWalletEndpointInfoUnsafe(
     val saplingActivationHeightUnsafe: BlockHeightUnsafe = BlockHeightUnsafe(lightdInfo.saplingActivationHeight)
     val estimatedHeight: Long = lightdInfo.estimatedHeight
 
+    // HS NU8: the next pending network upgrade as the server reports it; an empty name and a zero
+    // height when none is scheduled. The height is an unsigned 64-bit field, so its upper half
+    // reads as negative here.
+    val upgradeName: String = lightdInfo.upgradeName
+    val upgradeHeight: Long = lightdInfo.upgradeHeight
+
     // [chainName] is either "main" or "test"
     fun matchingNetwork(network: String): Boolean {
         fun String.toId() =
