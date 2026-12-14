@@ -6940,44 +6940,6 @@ mod tests {
     }
 }
 
-// HS NU8. Height 0 clears the per-network override. Invalid requests leave it unchanged.
-#[unsafe(no_mangle)]
-pub extern "C" fn Java_cash_z_ecc_android_sdk_internal_jni_RustBackend_setNu8Height(
-    _: JNIEnv<'_>,
-    _: JClass<'_>,
-    network_id: jint,
-    height: jlong,
-) -> jboolean {
-    panic::catch_unwind(|| {
-        let Ok(net) = parse_network(network_id) else { return JNI_FALSE };
-        let Ok(h) = u32::try_from(height) else { return JNI_FALSE };
-        let value = (h != 0).then(|| BlockHeight::from_u32(h));
-        if zcash_protocol::consensus::set_nu8_activation_height_override(net.network_type(), value).is_ok() {
-            JNI_TRUE
-        } else {
-            JNI_FALSE
-        }
-    }).unwrap_or(JNI_FALSE)
-}
-
-#[unsafe(no_mangle)]
-pub extern "C" fn Java_cash_z_ecc_android_sdk_internal_jni_RustBackend_nu8Height(
-    _: JNIEnv<'_>,
-    _: JClass<'_>,
-    network_id: jint,
-    compiled_only: jboolean,
-) -> jlong {
-    panic::catch_unwind(|| {
-        let Ok(net) = parse_network(network_id) else { return -1 };
-        let h = if compiled_only != JNI_FALSE {
-            zcash_protocol::consensus::nu8_activation_height_default(net.network_type())
-        } else {
-            net.activation_height(zcash_protocol::consensus::NetworkUpgrade::Nu8)
-        };
-        h.map_or(-1, |v| i64::from(u32::from(v)))
-    }).unwrap_or(-1)
-}
-
 // HS NU8 (ZIP 219). Whether a Unified Address can be paid only through its Sapling receiver:
 // it has one and no Orchard receiver. False for a string that is not a Unified Address.
 #[unsafe(no_mangle)]
@@ -7022,10 +6984,39 @@ mod hs_sapling_only_tests {
             ("sapling+transparent", address(Omit, Require, Require), true),
             ("orchard+sapling", address(Require, Require, Omit), false),
             ("orchard", address(Require, Omit, Omit), false),
-            ("orchard+sapling+transparent", address(Require, Require, Require), false),
+            (
+                "orchard+sapling+transparent",
+                address(Require, Require, Require),
+                false,
+            ),
         ] {
-            assert_eq!(ua.has_sapling() && !ua.has_orchard(), sapling_only, "{name}");
+            assert_eq!(
+                ua.has_sapling() && !ua.has_orchard(),
+                sapling_only,
+                "{name}"
+            );
             println!("{name}: {}", ua.encode(&MainNetwork));
         }
+    }
+
+    /// HS NU8: the activation heights of ZIP 280, which the forked librustzcash carries.
+    #[test]
+    fn nu8_activates_at_the_zip_280_heights() {
+        const NU7: u32 = 0x7719_0ad9;
+        const NU8: u32 = 0x42e1_3092;
+        let branch = |id: u32, height: u32| -> u32 {
+            let height = BlockHeight::from_u32(height);
+            match id {
+                0 => u32::from(BranchId::for_height(&TestNetwork, height)),
+                _ => u32::from(BranchId::for_height(&MainNetwork, height)),
+            }
+        };
+
+        assert_eq!(branch(1, 3_684_999), NU7);
+        assert_eq!(branch(1, 3_685_000), NU8);
+        assert_eq!(branch(1, 3_685_001), NU8);
+        assert_eq!(branch(0, 4_725_999), NU7);
+        assert_eq!(branch(0, 4_726_000), NU8);
+        assert_eq!(branch(0, 4_726_001), NU8);
     }
 }

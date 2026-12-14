@@ -1197,12 +1197,6 @@ class RustBackend private constructor(
         @JvmStatic
         external fun isSaplingOnlyUnifiedAddress(ua: String): Boolean
 
-        @JvmStatic
-        external fun setNu8Height(networkId: Int, height: Long): Boolean
-
-        @JvmStatic
-        external fun nu8Height(networkId: Int, compiledOnly: Boolean): Long
-
         fun nu8BranchForHeight(networkId: Int, height: Long): Long =
             branchIdForHeight(height, networkId)
 
