@@ -234,7 +234,7 @@ cargo {
 project.afterEvaluate {
     tasks
         .matching {
-            name.contains("^merge.+JniLibFolders$".toRegex())
+            it.name.contains("^merge.+JniLibFolders$".toRegex())
         }
         .configureEach {
             dependsOn("cargoBuild", "cargoBuildArm64", "cargoBuildX86", "cargoBuildX86_64")
@@ -243,7 +243,7 @@ project.afterEvaluate {
         }
     tasks
         .matching {
-            name.startsWith("cargoBuild")
+            it.name.startsWith("cargoBuild")
         }
         .configureEach {
             inputs.property("androidTestNativeFixtures", enableAndroidTestNativeFixtures)
