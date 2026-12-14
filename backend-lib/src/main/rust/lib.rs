@@ -6939,3 +6939,93 @@ mod tests {
         assert_eq!(AccountKeyOverlap::Conflicting.jni_code(), 2);
     }
 }
+
+// HS NU8. Height 0 clears the per-network override. Invalid requests leave it unchanged.
+#[unsafe(no_mangle)]
+pub extern "C" fn Java_cash_z_ecc_android_sdk_internal_jni_RustBackend_setNu8Height(
+    _: JNIEnv<'_>,
+    _: JClass<'_>,
+    network_id: jint,
+    height: jlong,
+) -> jboolean {
+    panic::catch_unwind(|| {
+        let Ok(net) = parse_network(network_id) else { return JNI_FALSE };
+        let Ok(h) = u32::try_from(height) else { return JNI_FALSE };
+        let value = (h != 0).then(|| BlockHeight::from_u32(h));
+        if zcash_protocol::consensus::set_nu8_activation_height_override(net.network_type(), value).is_ok() {
+            JNI_TRUE
+        } else {
+            JNI_FALSE
+        }
+    }).unwrap_or(JNI_FALSE)
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn Java_cash_z_ecc_android_sdk_internal_jni_RustBackend_nu8Height(
+    _: JNIEnv<'_>,
+    _: JClass<'_>,
+    network_id: jint,
+    compiled_only: jboolean,
+) -> jlong {
+    panic::catch_unwind(|| {
+        let Ok(net) = parse_network(network_id) else { return -1 };
+        let h = if compiled_only != JNI_FALSE {
+            zcash_protocol::consensus::nu8_activation_height_default(net.network_type())
+        } else {
+            net.activation_height(zcash_protocol::consensus::NetworkUpgrade::Nu8)
+        };
+        h.map_or(-1, |v| i64::from(u32::from(v)))
+    }).unwrap_or(-1)
+}
+
+// HS NU8 (ZIP 219). Whether a Unified Address can be paid only through its Sapling receiver:
+// it has one and no Orchard receiver. False for a string that is not a Unified Address.
+#[unsafe(no_mangle)]
+pub extern "C" fn Java_cash_z_ecc_android_sdk_internal_jni_RustBackend_isSaplingOnlyUnifiedAddress<
+    'local,
+>(
+    mut env: JNIEnv<'local>,
+    _: JClass<'local>,
+    ua: JString<'local>,
+) -> jboolean {
+    let res = catch_unwind(&mut env, |env| {
+        Ok(match parse_ua(env, ua) {
+            Ok((_, ua)) if ua.has_sapling() && !ua.has_orchard() => JNI_TRUE,
+            _ => JNI_FALSE,
+        })
+    });
+    unwrap_exc_or(&mut env, res, JNI_FALSE)
+}
+
+/// HS NU8 (ZIP 219): the rule of `isSaplingOnlyUnifiedAddress` over each mix of receivers. The
+/// printed addresses are the vectors of the Android instrumented test `ZcashNu8BridgeTest`.
+#[cfg(test)]
+mod hs_sapling_only_tests {
+    use super::*;
+    use zcash_client_backend::keys::{ReceiverRequirement, UnifiedAddressRequest};
+
+    #[test]
+    fn sapling_only_unified_addresses() {
+        use ReceiverRequirement::{Omit, Require};
+
+        let usk = UnifiedSpendingKey::from_seed(&MainNetwork, &[7u8; 32], zip32::AccountId::ZERO)
+            .expect("derives a spending key");
+        let ufvk = usk.to_unified_full_viewing_key();
+        let address = |orchard, sapling, p2pkh| {
+            let request =
+                UnifiedAddressRequest::custom(orchard, sapling, p2pkh).expect("a valid request");
+            ufvk.default_address(request).expect("derives an address").0
+        };
+
+        for (name, ua, sapling_only) in [
+            ("sapling", address(Omit, Require, Omit), true),
+            ("sapling+transparent", address(Omit, Require, Require), true),
+            ("orchard+sapling", address(Require, Require, Omit), false),
+            ("orchard", address(Require, Omit, Omit), false),
+            ("orchard+sapling+transparent", address(Require, Require, Require), false),
+        ] {
+            assert_eq!(ua.has_sapling() && !ua.has_orchard(), sapling_only, "{name}");
+            println!("{name}: {}", ua.encode(&MainNetwork));
+        }
+    }
+}
