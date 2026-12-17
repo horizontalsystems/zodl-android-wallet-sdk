@@ -1,0 +1,149 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.zodl.android",
+    "module": "zcash-android-sdk-slipstream",
+    "version": "8.3.0-hs.4",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.13"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "zcash-android-sdk-slipstream-8.3.0-hs.4.aar",
+          "url": "zcash-android-sdk-slipstream-8.3.0-hs.4.aar",
+          "size": 611280,
+          "sha512": "77996107309c8d233511e2f6ed7e127d3be1fbeca276996a17bff95fbf0d142559b83444719bf5342d72028b5c583995427c2ead3cb568bdf66cc132304c6d52",
+          "sha256": "fc5285745d54e16bc91c7d577f79b3f4e1d8da6202e01e058bb459d862fb958f",
+          "sha1": "c950d5698aef18699e3bea2eb7269b3d7630697b",
+          "md5": "93ff98b34ba092dc204707684fb20ec4"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.zodl.android",
+          "module": "zcash-android-sdk",
+          "version": {
+            "requires": "8.3.0-hs.4"
+          }
+        },
+        {
+          "group": "com.zodl.android",
+          "module": "zcash-android-backend",
+          "version": {
+            "requires": "8.3.0-hs.4"
+          }
+        },
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.9.1"
+          }
+        },
+        {
+          "group": "androidx.core",
+          "module": "core-ktx",
+          "version": {
+            "requires": "1.15.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.10.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-android",
+          "version": {
+            "requires": "1.10.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "zcash-android-sdk-slipstream-8.3.0-hs.4.aar",
+          "url": "zcash-android-sdk-slipstream-8.3.0-hs.4.aar",
+          "size": 611280,
+          "sha512": "77996107309c8d233511e2f6ed7e127d3be1fbeca276996a17bff95fbf0d142559b83444719bf5342d72028b5c583995427c2ead3cb568bdf66cc132304c6d52",
+          "sha256": "fc5285745d54e16bc91c7d577f79b3f4e1d8da6202e01e058bb459d862fb958f",
+          "sha1": "c950d5698aef18699e3bea2eb7269b3d7630697b",
+          "md5": "93ff98b34ba092dc204707684fb20ec4"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "zcash-android-sdk-slipstream-8.3.0-hs.4-sources.jar",
+          "url": "zcash-android-sdk-slipstream-8.3.0-hs.4-sources.jar",
+          "size": 101145,
+          "sha512": "2053a4739832c35ca0a5b95182388da80772ae99c9d286220f7952e07dd81e92b607186dd7bc60e7062ae02977455b31e333a0e7117b86fd885569cbc7cc0e81",
+          "sha256": "265fa063e697eaa7b0375e9429986873d3efc6af9ae8be339bb00c35faf888fe",
+          "sha1": "a531274efb0b3f0df7577636524ffb94b00eb7b0",
+          "md5": "88a7c0d57265624e6babbd45805df933"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseJavaDocPublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "zcash-android-sdk-slipstream-8.3.0-hs.4-javadoc.jar",
+          "url": "zcash-android-sdk-slipstream-8.3.0-hs.4-javadoc.jar",
+          "size": 389766,
+          "sha512": "1ed66489629da8437ac3b3e8630dbe9fa3de920f839c7be3e5ed5b6060e56924397739c42b1af593a9e226716e0cc3fa7e45335daff33f2f63e33ea69dafd948",
+          "sha256": "8b92c6e995ca10924c2aa7189e25be506cb88efd57f7f196e6215993494fa837",
+          "sha1": "e0a52fbeb560f1fbf621024254b5123b3c1c8f3c",
+          "md5": "fa771329974865dcd6a2ced540b77cdd"
+        }
+      ]
+    }
+  ]
+}
