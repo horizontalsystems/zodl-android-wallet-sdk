@@ -14,4 +14,4 @@ install:
   # library is copied to build/rustJniLibs, so the build never holds more than one ABI's intermediates.
   # cargo's built-in git client stalls on the horizontalsystems forks the backend depends on.
   - export PATH="$HOME/.cargo/bin:$PATH" CARGO_NET_GIT_FETCH_WITH_CLI=true && for t in Arm Arm64 X86 X86_64; do ./gradlew :backend-lib:cargoBuild$t -PLIBRARY_VERSION="$VERSION" -PIS_SNAPSHOT=false --console=plain || exit 1; rm -rf backend-lib/target/*-linux-android*; df -h . | tail -1; done
-  - export PATH="$HOME/.cargo/bin:$PATH" && ./gradlew publishToMavenLocal -PLIBRARY_VERSION="$VERSION" -PIS_SNAPSHOT=false --console=plain -x cargoBuildArm -x cargoBuildArm64 -x cargoBuildX86 -x cargoBuildX86_64; rc=$?; df -h . | tail -1; ls -la backend-lib/build/rustJniLibs/android/*/; exit $rc
+  - export PATH="$HOME/.cargo/bin:$PATH" && ./gradlew publishToMavenLocal -PLIBRARY_VERSION="$VERSION" -PIS_SNAPSHOT=false --console=plain -x cargoBuildArm -x cargoBuildArm64 -x cargoBuildX86 -x cargoBuildX86_64; rc=$?; df -h . | tail -1; ls -la backend-lib/build/rustJniLibs/android/*/; test $rc -eq 0
