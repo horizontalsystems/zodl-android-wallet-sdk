@@ -10,5 +10,8 @@ before_install:
   - mkdir -p $ANDROID_HOME/ndk && curl -sSfL -o /tmp/ndk.zip https://dl.google.com/android/repository/android-ndk-r27-linux.zip && unzip -q /tmp/ndk.zip -d $ANDROID_HOME/ndk && mv $ANDROID_HOME/ndk/android-ndk-r27 $ANDROID_HOME/ndk/27.0.12077973 && rm /tmp/ndk.zip
 install:
   - echo "rust.pythonCommand=python3" >> local.properties
+  # The four ABIs are built one at a time and each one's cargo output (about 1.8 GB) is removed once its
+  # library is copied to build/rustJniLibs, so the build never holds more than one ABI's intermediates.
   # cargo's built-in git client stalls on the horizontalsystems forks the backend depends on.
-  - export PATH="$HOME/.cargo/bin:$PATH" CARGO_NET_GIT_FETCH_WITH_CLI=true && ./gradlew publishToMavenLocal -PLIBRARY_VERSION="$VERSION" -PIS_SNAPSHOT=false --no-daemon --console=plain
+  - export PATH="$HOME/.cargo/bin:$PATH" CARGO_NET_GIT_FETCH_WITH_CLI=true && for t in Arm Arm64 X86 X86_64; do ./gradlew :backend-lib:cargoBuild$t -PLIBRARY_VERSION="$VERSION" -PIS_SNAPSHOT=false --console=plain || exit 1; rm -rf backend-lib/target/*-linux-android*; df -h . | tail -1; done
+  - export PATH="$HOME/.cargo/bin:$PATH" && ./gradlew publishToMavenLocal -PLIBRARY_VERSION="$VERSION" -PIS_SNAPSHOT=false --console=plain -x cargoBuildArm -x cargoBuildArm64 -x cargoBuildX86 -x cargoBuildX86_64; rc=$?; df -h . | tail -1; ls -la backend-lib/build/rustJniLibs/android/*/; exit $rc
